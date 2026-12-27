@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSMORA — Interactive Physics &amp; Math Observatory</title>
+  <link rel="stylesheet" href="platform.css" />
+</head>
+<body>
+  <!-- ==================== 3D UNIVERSE HOMEPAGE ==================== -->
+  <div id="universe-view" class="universe-view">
+    <canvas id="universe-canvas"></canvas>
+
+    <header class="u-header">
+      <div class="u-brand" id="u-logo-btn" role="button" tabindex="0">
+        <span class="cosmora-mark" aria-hidden="true"></span>
+        <span class="wordmark" data-brand>COSMORA</span>
+      </div>
+
+      <div id="greeting-pill" class="greeting-pill u-chip-top">
+        <span class="live-pulse"></span>
+        <span><strong>6 Live Simulators</strong> · Open Physics &amp; Math Lab</span>
+        <button id="greeting-close" class="greeting-close" aria-label="Close banner">×</button>
+      </div>
+
+      <div class="u-header-actions">
+        <button id="btn-open-settings" class="u-nav-btn">Settings</button>
+        <button id="btn-open-auth" class="u-nav-btn">Sign in</button>
+      </div>
+    </header>
+
+    <section id="u-hero" class="u-hero">
+      <p class="hero-kicker">INTERACTIVE SCIENCE OBSERVATORY</p>
+      <h1 class="hero-grad">Explore the fabric<br/>of reality.</h1>
+      <p class="u-hero-sub">Real-time simulations powered by live physics — right inside your browser.</p>
+      <p class="u-hero-hint">Move cursor for parallax · Drag to orbit · Click any sculpture to launch</p>
+    </section>
+
+    <aside id="u-preview" class="u-preview hidden" aria-live="polite"></aside>
+
+    <div class="u-dock-wrap">
+      <nav id="u-dock" class="u-dock" aria-label="Laboratories"></nav>
+    </div>
+
+    <footer class="u-footer">
+      <button data-modal="legal">Legal notice</button>
+      <button data-modal="privacy">Privacy</button>
+      <button data-modal="terms">Terms</button>
+      <button data-modal="credits">Credits</button>
+      <a href="https://github.com/prajwalkkhadka-cpu/cosmora-labs" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:poojakkhadka@gmail.com">Email</a>
+      <button id="foot-settings">Settings</button>
+      <button id="foot-appearance">Appearance: Dark</button>
+      <button data-modal="contact">Contact</button>
+      <button data-modal="cookies">Cookie settings</button>
+      <span class="u-footer-copy" data-copyright>© 2026 prajwal. All rights reserved.</span>
+    </footer>
+  </div>
+
+  <!-- ==================== SPLIT-SCREEN AUTH VIEW ==================== -->
+  <div id="auth-view" class="auth-view hidden" role="dialog" aria-modal="true">
+    <div class="auth-left">
+      <button id="auth-back" class="u-nav-btn" style="align-self:flex-start">← Back to <span data-brand>COSMORA</span></button>
+      <div class="auth-left-mid">
+        <span class="cosmora-mark" style="width:38px;height:38px" aria-hidden="true"></span>
+        <span class="wordmark" data-brand>COSMORA</span>
+        <p>Explore the fabric of reality.</p>
+      </div>
+      <p class="auth-left-foot">Free interactive simulations with built-in CSV data exports.</p>
+    </div>
+    <div class="auth-right">
+      <div id="auth-card" class="auth-card"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & SAVED LIBRARY VIEW ==================== -->
+  <div id="settings-view" class="settings-view page-lightable hidden">
+    <div class="settings-topbar">
+      <div class="u-brand" id="settings-logo">
+        <span class="cosmora-mark" aria-hidden="true"></span>
+        <span class="wordmark" style="color:var(--u-text)" data-brand>COSMORA</span>
+      </div>
+      <button id="settings-back" class="btn-s">← Back to the universe</button>
+    </div>
+
+    <div class="settings-body">
+      <h1>Settings</h1>
+      <p class="settings-lead">Your choices are saved in this browser. Every laboratory works free without an account.</p>
+
+      <div class="s-section" id="s-account-block"></div>
+
+      <div class="s-section">
+        <h2>Appearance</h2>
+        <p>Light mode applies to platform pages and laboratories. The homepage 3D cosmos stays dark so its glow reads beautifully.</p>
+        <div class="radio-cards" id="appearance-cards">
+          <div class="radio-card" data-app="dark"><input type="radio" name="appearance" /><div><strong>Dark</strong><small>Signature obsidian look.</small></div></div>
+          <div class="radio-card" data-app="light"><input type="radio" name="appearance" /><div><strong>Light</strong><small>Crisp for bright rooms.</small></div></div>
+          <div class="radio-card" data-app="system"><input type="radio" name="appearance" /><div><strong>System</strong><small>Matches your device.</small></div></div>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <h2>Motion &amp; Performance</h2>
+        <label class="check-line" style="color:var(--u-text);font-size:13px">
+          <input id="set-reduce-motion" type="checkbox" />
+          <span><strong>Reduce motion</strong> — Calms animations across the entire universe and every lab.</span>
+        </label>
+        <label class="check-line" style="color:var(--u-text);font-size:13px">
+          <input id="set-show-tips" type="checkbox" />
+          <span><strong>Show tips automatically</strong> when opening a laboratory.</span>
+        </label>
+        <div class="form-field" style="max-width:260px;margin-top:12px">
+          <label style="color:var(--u-text)">Default rendering quality</label>
+          <select id="set-quality" class="form-input" style="background:var(--u-surface-solid);color:var(--u-text);border-color:var(--u-border-strong)">
+            <option value="auto">Auto</option>
+            <option value="low">Low (battery saver)</option>
+            <option value="medium">Medium</option>
+            <option value="high">High (sharpest)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="s-section">
+        <h2>Saved Laboratory Library</h2>
+        <p>Bookmarked runs &amp; presets saved from any laboratory (synced to your active account profile in this browser).</p>
+        <div id="s-library-list" class="library-list"></div>
+      </div>
+
+      <div class="s-section" style="border-bottom:none">
+        <h2>Data &amp; Defaults</h2>
+        <div class="settings-btn-row">
+          <button id="btn-export-all" class="btn-s">Export backup JSON</button>
+          <button id="btn-restore-defaults" class="btn-s">Restore defaults</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="expanded-footer">
+      <div>
+        <strong data-brand>COSMORA</strong> · <span data-copyright>© 2026 prajwal. All rights reserved.</span>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="https://github.com/prajwalkkhadka-cpu/cosmora-labs" target="_blank" rel="noopener noreferrer" style="color:var(--u-muted)">GitHub</a>
+        <a href="mailto:poojakkhadka@gmail.com" style="color:var(--u-muted)">poojakkhadka@gmail.com</a>
+        <button class="u-nav-btn" style="padding:0;color:var(--u-muted)" data-modal="legal">Legal notice</button>
+        <button class="u-nav-btn" style="padding:0;color:var(--u-muted)" data-modal="privacy">Privacy</button>
+        <button class="u-nav-btn" style="padding:0;color:var(--u-muted)" data-modal="terms">Terms</button>
+        <button class="u-nav-btn" style="padding:0;color:var(--u-muted)" data-modal="credits">Credits</button>
+        <button class="u-nav-btn" style="padding:0;color:var(--u-muted)" data-modal="contact">Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support Heart FAB -->
+  <button id="support-fab" class="support-fab" title="Support this project" aria-label="Support this project">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+  </button>
+
+  <!-- Generic Platform Modal -->
+  <div id="p-modal-backdrop" class="p-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="p-modal">
+      <div class="p-modal-head">
+        <h3 id="p-modal-title">Modal</h3>
+        <button id="p-modal-close" class="p-modal-close" aria-label="Close">×</button>
+      </div>
+      <div id="p-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="p-toast" class="p-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/universe-app.js"></script>
+</body>
+</html>
